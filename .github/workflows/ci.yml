@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build native helper
+        run: npm run build
+
+      - name: Smoke test
+        run: |
+          lipo -archs prebuilt/bsync-helper
+          ./prebuilt/bsync-helper version
+          for f in bin/*.js lib/*.js; do node --check "$f"; done
+          node bin/bsync.js --version
+          node bin/bsync.js --help
+
+      - name: Check package contents
+        run: npm pack --dry-run

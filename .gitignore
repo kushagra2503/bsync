@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+.DS_Store
+
+# build output (shipped in the npm package, built by `npm run build`)
+prebuilt/

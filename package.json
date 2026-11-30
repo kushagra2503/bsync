@@ -1,0 +1,47 @@
+{
+  "name": "brightness-sync",
+  "version": "1.0.0",
+  "description": "Sync every external monitor's (and TV's) brightness with your MacBook's built-in display. DDC/CI, Apple displays and software dimming.",
+  "author": "Kushagra (https://github.com/kushagra2503)",
+  "homepage": "https://github.com/kushagra2503/bsync#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kushagra2503/bsync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kushagra2503/bsync/issues"
+  },
+  "bin": {
+    "bsync": "bin/bsync.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "native/",
+    "prebuilt/"
+  ],
+  "scripts": {
+    "build": "sh native/build.sh",
+    "prepack": "sh native/build.sh"
+  },
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "keywords": [
+    "brightness",
+    "monitor",
+    "display",
+    "ddc",
+    "ddc-ci",
+    "macbook",
+    "macos",
+    "apple-silicon",
+    "external-monitor",
+    "sync",
+    "cli"
+  ],
+  "license": "MIT"
+}
