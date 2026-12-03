@@ -150,13 +150,20 @@ bsync config 2  --method ddc         # monitor accepts DDC commands but doesn't 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    K["Brightness keys<br>Control Center<br>Auto-brightness"] --> B["MacBook display"]
-    B -- "read ~10×/s" --> S(("bsync"))
-    S -- "DDC/CI over I²C" --> M["Monitors"]
-    S -- "DisplayServices" --> A["Apple displays"]
-    S -- "gamma scaling" --> T["TVs & non-DDC screens"]
+```text
+     Brightness keys · Control Center · auto-brightness
+                              │
+                              ▼
+                       MacBook display
+                              │  read ~10× per second
+                              ▼
+                            bsync
+          ┌───────────────────┼────────────────────┐
+          ▼                   ▼                    ▼
+       DDC/CI          DisplayServices     software dimming
+          │                   │                    │
+          ▼                   ▼                    ▼
+      monitors         Apple displays    TVs & non-DDC screens
 ```
 
 - A small native helper (Objective-C) reads the built-in display's brightness through macOS's DisplayServices framework.
